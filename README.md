@@ -2,10 +2,6 @@
 
 Repositório destinado ao projeto prático de Programação Orientada a Objetos (Engenharia de Software - UnB). O objetivo deste sistema é aplicar os conceitos arquiteturais e pilares da orientação a objetos no desenvolvimento de uma aplicação Desktop utilizando Python, interface gráfica (Tkinter) e persistência de dados.
 
-## 🎥 Apresentação do Projeto
-
-[**Clique aqui para assistir ao vídeo de apresentação e demonstração do sistema no YouTube**]((https://youtu.be/QjAXW-P8Q1E?si=a8vY6BQKuh81qlg2))
-
 ## O que mudou na Versão III?
 
 A grande atualização desta versão é a implementação de um **Banco de Dados Relacional**. O sistema deixou de usar armazenamento em memória (volátil) e passou a persistir clientes, barbeiros e agendamentos utilizando o padrão arquitetural **DAO (Data Access Object) / Repository**, isolando a regra de negócio do acesso a dados.
