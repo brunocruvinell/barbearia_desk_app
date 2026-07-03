@@ -4,7 +4,7 @@ Repositório destinado ao projeto prático de Programação Orientada a Objetos 
 
 ## 🎥 Apresentação do Projeto
 
-[**Clique aqui para assistir ao vídeo de apresentação e demonstração do sistema no YouTube**](https://youtu.be/vLQ6MQ0niQg)
+[**Clique aqui para assistir ao vídeo de apresentação e demonstração do sistema no YouTube**]((https://youtu.be/QjAXW-P8Q1E?si=a8vY6BQKuh81qlg2))
 
 ## O que mudou na Versão III?
 
