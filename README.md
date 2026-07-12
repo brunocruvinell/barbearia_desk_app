@@ -104,3 +104,48 @@ classDiagram
     Agendamento -- Servico : Associação
     Agendamento -- StatusAgendamento : Associação
     Agendamento -- FormaPagamento : Associação
+
+🧠 Pilares da Orientação a Objetos Aplicados
+Este projeto foi estruturado para atender aos 5 requisitos fundamentais, além de introduzir conceitos de persistência e separação de responsabilidades:
+
+Herança: Aplicada na abstração de Pessoa e Servico.
+
+Polimorfismo: Implementado através da sobrescrita do método calcular_preco() e nas regras de pagamento.
+
+Composição e Agregação: Relação estrita entre Barbearia e os seus elementos.
+
+Associação: Relações de interação mútua onde o Agendamento conhece as instâncias.
+
+Padrões Adicionais: Utilização do padrão MVC (Model-View-Controller) para separar as regras de interface das lógicas de negócio, e do padrão DAO para isolar as operações de CRUD no banco de dados.
+
+🛠️ Tecnologias Utilizadas
+Linguagem: Python 3.x
+
+Interface Gráfica: Tkinter e ttk (Bibliotecas nativas)
+
+Banco de Dados: SQLite
+
+Conector: sqlite3 (Nativo do Python, dispensa instalações externas via pip)
+
+Estruturação: MVC (Model-View-Controller)
+
+🚀 Como Executar o Projeto
+
+A execução do projeto é extremamente simples, pois utiliza apenas bibliotecas padrão do Python.
+
+Clone o repositório na sua máquina:
+
+git clone [https://github.com/brunocruvinell/barbearia_desk_app.git](https://github.com/brunocruvinell/barbearia_desk_app.git)
+
+
+Aceda à pasta do projeto:
+
+cd barbearia_desk_app
+
+
+Configuração Automática do Banco de Dados:
+O sistema utiliza SQLite nativo. O ficheiro barbearia.db será criado automaticamente na raiz do projeto na primeira vez que o sistema for executado, já populado com alguns dados iniciais (barbeiros). Não precisa de configurar nenhum servidor.
+
+Execute o ficheiro principal:
+
+python main.py
