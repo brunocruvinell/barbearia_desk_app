@@ -1,20 +1,19 @@
-# ✂️ Sistema de Gestão de Barbearia - Desk App III (Com Banco de Dados)
+✂️ Sistema de Gestão de Barbearia - Desk App III (MVC + Banco de Dados)
 
 Repositório destinado ao projeto prático de Programação Orientada a Objetos (Engenharia de Software - UnB). O objetivo deste sistema é aplicar os conceitos arquiteturais e pilares da orientação a objetos no desenvolvimento de uma aplicação Desktop utilizando Python, interface gráfica (Tkinter) e persistência de dados.
 
-## 🎥 Apresentação do Projeto
+🆕 O que mudou na Versão III?
 
-[**Clique aqui para assistir ao vídeo de apresentação e demonstração do sistema no YouTube**](https://youtu.be/QjAXW-P8Q1E?si=kqcjIG9k50LJYs6B)
+Esta versão traz duas atualizações estruturais massivas:
 
-## O que mudou na Versão III?
+Banco de Dados Relacional: O sistema deixou de usar armazenamento em memória (volátil) e passou a persistir clientes, barbeiros e agendamentos utilizando SQLite.
 
-A grande atualização desta versão é a implementação de um **Banco de Dados Relacional**. O sistema deixou de usar armazenamento em memória (volátil) e passou a persistir clientes, barbeiros e agendamentos utilizando o padrão arquitetural **DAO (Data Access Object) / Repository**, isolando a regra de negócio do acesso a dados.
+Arquitetura MVC Modular: O código foi refatorado e dividido em diretórios (models, views, controllers), isolando completamente a lógica de negócio e o acesso aos dados da interface gráfica, facilitando a manutenção e escalabilidade.
 
-## 🏗️ Modelagem do Sistema (Diagrama UML)
+🏗️ Modelagem do Sistema (Diagrama UML)
 
-O diagrama abaixo ilustra a estrutura de classes, atributos, métodos, relações entre as entidades e a nova camada de persistência.
+O diagrama abaixo ilustra a estrutura de classes, atributos, métodos, relações entre as entidades e a camada de persistência.
 
-```mermaid
 classDiagram
     class Barbearia {
         -String nome
@@ -105,10 +104,11 @@ classDiagram
     Agendamento -- Servico : Associação
     Agendamento -- StatusAgendamento : Associação
     Agendamento -- FormaPagamento : Associação
-```
+
 
 🧠 Pilares da Orientação a Objetos Aplicados
-Este projeto foi estruturado para atender aos 5 requisitos fundamentais, além de introduzir conceitos de persistência:
+
+Este projeto foi estruturado para atender aos 5 requisitos fundamentais, além de introduzir conceitos de persistência e separação de responsabilidades:
 
 Herança: Aplicada na abstração de Pessoa e Servico.
 
@@ -118,31 +118,43 @@ Composição e Agregação: Relação estrita entre Barbearia e os seus elemento
 
 Associação: Relações de interação mútua onde o Agendamento conhece as instâncias.
 
-Dependência: A classe Agendamento depende momentaneamente do GeradorRecibo.
-
-Padrões Adicionais: Introdução do padrão DAO (Data Access Object) para isolar as operações de CRUD no banco de dados, mantendo as classes de domínio puras.
+Padrões Adicionais: Utilização do padrão MVC (Model-View-Controller) para separar as regras de interface das lógicas de negócio, e do padrão DAO para isolar as operações de CRUD no banco de dados.
 
 🛠️ Tecnologias Utilizadas
+
 Linguagem: Python 3.x
 
-Interface Gráfica: Tkinter (Biblioteca nativa)
+Interface Gráfica: Tkinter e ttk (Bibliotecas nativas)
 
 Banco de Dados: SQLite
 
-Conector: sqlite3 (Biblioteca nativa do Python, sem necessidade de instalações externas)
+Conector: sqlite3 (Nativo do Python, dispensa instalações externas via pip)
 
-Estruturação: MVC (Model-View-Controller) integrado com camada de Persistência (DAO).
+Estruturação: MVC (Model-View-Controller)
 
 🚀 Como Executar o Projeto
-Para rodar a aplicação localmente, siga os passos abaixo. Não é necessária a instalação de pacotes via pip, pois o sistema utiliza apenas bibliotecas padrão do Python.
 
-1. Clone o repositório em sua máquina:
- git clone [https://github.com/brunocruvinell/barbearia_desk_app.git](https://github.com/brunocruvinell/barbearia_desk_app.git)
+A execução do projeto é extremamente simples, pois utiliza apenas bibliotecas padrão do Python.
 
-2. Acesse a pasta do projeto:
- cd barbearia_desk_app
+Clone o repositório na sua máquina:
 
-3. Execute o arquivo principal:
+git clone [https://github.com/brunocruvinell/barbearia_desk_app.git](https://github.com/brunocruvinell/barbearia_desk_app.git)
+
+
+Aceda à pasta do projeto:
+
+cd barbearia_desk_app
+
+
+Configuração Automática do Banco de Dados:
+O sistema utiliza SQLite nativo. O ficheiro barbearia.db será criado automaticamente na raiz do projeto na primeira vez que o sistema for executado, já populado com alguns dados iniciais (barbeiros). Não precisa de configurar nenhum servidor.
+
+Execute o ficheiro principal:
+
 python main.py
+
+
+💡 Dica de Desenvolvimento:
+Para explorar os dados guardados no banco de dados, recomendamos o uso de extensões como SQLite Viewer diretamente no VS Code.
 
 Desenvolvido por Bruno e Gabriel
