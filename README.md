@@ -1,17 +1,19 @@
-# ✂️ Sistema de Gestão de Barbearia - Desk App III (MVC + Banco de Dados)
+# ✂️ Sistema de Gestão de Barbearia: Desk App III (MVC + Banco de Dados)
 
 Repositório destinado ao projeto prático de Programação Orientada a Objetos (Engenharia de Software - UnB). O objetivo deste sistema é aplicar os conceitos arquiteturais e pilares da orientação a objetos no desenvolvimento de uma aplicação Desktop utilizando Python, interface gráfica (Tkinter) e persistência de dados.
 
 
 ## 🆕 O que mudou na Versão III?
 
-Esta versão traz duas atualizações estruturais massivas:
+Esta versão traz duas mudanças estruturais:
 1. **Banco de Dados Relacional:** O sistema deixou de usar armazenamento em memória (volátil) e passou a persistir clientes, barbeiros e agendamentos utilizando **SQLite**.
-2. **Arquitetura MVC Modular:** O código foi refatorado e dividido em diretórios (`models`, `views`, `controllers`), isolando completamente a lógica de negócio e o acesso aos dados da interface gráfica, facilitando a manutenção e escalabilidade.
+2. **Arquitetura MVC Modular:** O código foi refatorado e dividido em diretórios (`models`, `views`, `controllers`), isolando completamente a lógica de negócio e o acesso aos dados da interface gráfica, o que facilita a manutenção e a evolução do código.
 
 ## 🏗️ Modelagem do Sistema (Diagrama UML)
 
-O diagrama abaixo ilustra a estrutura de classes, atributos, métodos, relações entre as entidades e a camada de persistência.
+O diagrama abaixo mostra a modelagem completa feita para a disciplina: classes, atributos, métodos, relações entre as entidades e a camada de persistência.
+
+> **Situação atual do código:** as classes de domínio implementadas são `Servico` (com `CorteCabelo` e `TratamentoBarba`), `FormaPagamento` (com `PagamentoPix` e `PagamentoCartao`) e o enum `StatusAgendamento`. Clientes, barbeiros e agendamentos são guardados direto em tabelas do SQLite pela classe `BancoDeDados`.
 
 ```mermaid
 classDiagram
@@ -105,47 +107,57 @@ classDiagram
     Agendamento -- StatusAgendamento : Associação
     Agendamento -- FormaPagamento : Associação
 ```
-🧠 Pilares da Orientação a Objetos Aplicados
-Este projeto foi estruturado para atender aos 5 requisitos fundamentais, além de introduzir conceitos de persistência e separação de responsabilidades:
+## 🧠 Orientação a Objetos no código
 
-Herança: Aplicada na abstração de Pessoa e Servico.
+- **Abstração:** `Servico` e `FormaPagamento` são classes abstratas (`ABC`) com métodos abstratos.
+- **Herança:** `CorteCabelo` e `TratamentoBarba` herdam de `Servico`; `PagamentoPix` e `PagamentoCartao` herdam de `FormaPagamento`.
+- **Polimorfismo:** cada serviço sobrescreve `calcular_preco()` (adicional de navalha ou de toalha quente), e cada forma de pagamento sobrescreve `processar_pagamento()` (o Pix tem 5% de desconto).
+- **Enum:** `StatusAgendamento` padroniza os status possíveis.
+- **Arquitetura:** MVC, com o acesso ao banco isolado na classe `BancoDeDados` e o controller ligando a interface às regras de negócio.
 
-Polimorfismo: Implementado através da sobrescrita do método calcular_preco() e nas regras de pagamento.
+## 🛠️ Tecnologias
 
-Composição e Agregação: Relação estrita entre Barbearia e os seus elementos.
+| Camada | Ferramenta |
+| :-- | :-- |
+| Linguagem | Python 3 |
+| Interface gráfica | Tkinter e ttk (nativos do Python) |
+| Banco de dados | SQLite, via módulo `sqlite3` (nativo, sem `pip install`) |
+| Arquitetura | MVC |
 
-Associação: Relações de interação mútua onde o Agendamento conhece as instâncias.
+## 📁 Estrutura
 
-Padrões Adicionais: Utilização do padrão MVC (Model-View-Controller) para separar as regras de interface das lógicas de negócio, e do padrão DAO para isolar as operações de CRUD no banco de dados.
+```text
+barbearia_desk_app/
+├── main.py                  # Ponto de entrada: monta Model, Controller e View
+├── models/
+│   ├── database.py          # Conexão, criação das tabelas e consultas SQLite
+│   └── negocio.py           # Classes de domínio (Servico, FormaPagamento...)
+├── controllers/
+│   └── app_controller.py    # Liga a interface às regras de negócio
+└── views/
+    └── app_view.py          # Telas em Tkinter
+```
 
-🛠️ Tecnologias Utilizadas
-Linguagem: Python 3.x
+## 🚀 Como executar
 
-Interface Gráfica: Tkinter e ttk (Bibliotecas nativas)
+O projeto usa apenas bibliotecas padrão do Python, então não há dependências para instalar.
 
-Banco de Dados: SQLite
+1. Clone o repositório:
 
-Conector: sqlite3 (Nativo do Python, dispensa instalações externas via pip)
+   ```bash
+   git clone https://github.com/brunocruvinell/barbearia_desk_app.git
+   ```
 
-Estruturação: MVC (Model-View-Controller)
+2. Entre na pasta do projeto:
 
-🚀 Como Executar o Projeto
+   ```bash
+   cd barbearia_desk_app
+   ```
 
-A execução do projeto é extremamente simples, pois utiliza apenas bibliotecas padrão do Python.
+3. Execute o arquivo principal:
 
-Clone o repositório na sua máquina:
+   ```bash
+   python main.py
+   ```
 
-git clone [https://github.com/brunocruvinell/barbearia_desk_app.git](https://github.com/brunocruvinell/barbearia_desk_app.git)
-
-
-Aceda à pasta do projeto:
-
-cd barbearia_desk_app
-
-
-Configuração Automática do Banco de Dados:
-O sistema utiliza SQLite nativo. O ficheiro barbearia.db será criado automaticamente na raiz do projeto na primeira vez que o sistema for executado, já populado com alguns dados iniciais (barbeiros). Não precisa de configurar nenhum servidor.
-
-Execute o ficheiro principal:
-
-python main.py
+Na primeira execução, o arquivo `barbearia.db` é criado automaticamente na raiz do projeto, já com alguns barbeiros cadastrados. Não é preciso configurar nenhum servidor de banco.

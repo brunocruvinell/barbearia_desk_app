@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# Banco local (é criado automaticamente na primeira execução)
+*.db
+
+# Editores e ambientes virtuais
+.vscode/
+.idea/
+venv/
+.venv/
